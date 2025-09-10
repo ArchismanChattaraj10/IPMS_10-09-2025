@@ -111,7 +111,7 @@ const CreateIdea: React.FC = () => {
     "UAT, SIT & Prod Deployment",
     "Issues & Bugs",
   ];
-  
+
   const validateForm = (isSubmit: boolean = false) => {
     const newErrors: Record<string, string> = {};
 
@@ -166,8 +166,8 @@ const CreateIdea: React.FC = () => {
 
   const handleSubmit = async (mode: "save" | "submit") => {
     // console.log("handleSubmit called with mode:", mode);
-    // console.log("Current form data:", formData);
-    
+    console.log("Current form data:", formData);
+
     const isValid = validateForm(mode === "submit");
     console.log("Form validation result:", isValid);
 
@@ -201,7 +201,7 @@ const CreateIdea: React.FC = () => {
         return;
       }
       console.log("curent user : xyz", user);
-    
+
       const ideaData = {
         title: formData.title,
         category: formData.category, // always valid here
@@ -214,12 +214,12 @@ const CreateIdea: React.FC = () => {
         expected_end_date: formData.expectedEndDate,
         interaction_id: formData.interactionId,
         created_by: user.id,
-  status: mode === "submit" ? "Approach Notes Awaited" : "Ideas in Conceptualization",
+        status: mode === "submit" ? "Approach Notes Awaited" : "Ideas in Conceptualization",
         current_stage: "Idea Creation",
         assigned_to_pmo: null,
         approach_note: null,
-        team_id: null,
       };
+      console.log('IDEA Data : ', ideaData);
 
       // Validate required fields before API call
       if (!ideaData.title || !ideaData.created_by || !ideaData.interaction_id) {
@@ -273,10 +273,10 @@ const CreateIdea: React.FC = () => {
             : `Idea "${formData.title}" submitted for PMO review! ID: ${newIdea.interactionId}`,
       });
 
-  setIsSubmitting(false);
-  setSubmitMode(null);
-  resetForm();
-  navigate("/dashboard");
+      setIsSubmitting(false);
+      setSubmitMode(null);
+      resetForm();
+      navigate("/dashboard");
     } catch (error) {
       console.error("Error creating idea:", error);
       setIsSubmitting(false);
@@ -348,19 +348,19 @@ const CreateIdea: React.FC = () => {
                   </p>
                 )}
               </div>
-                {/* Interaction ID (hidden, auto-generated) */}
-                <input
-                  type="hidden"
-                  value={formData.interactionId}
-                  readOnly
-                  name="interactionId"
-                />
-                {errors.interactionId && (
-                  <p className="text-sm text-destructive flex items-center gap-1">
-                    <AlertCircle className="w-3 h-3" />
-                    {errors.interactionId}
-                  </p>
-                )}
+              {/* Interaction ID (hidden, auto-generated) */}
+              <input
+                type="hidden"
+                value={formData.interactionId}
+                readOnly
+                name="interactionId"
+              />
+              {errors.interactionId && (
+                <p className="text-sm text-destructive flex items-center gap-1">
+                  <AlertCircle className="w-3 h-3" />
+                  {errors.interactionId}
+                </p>
+              )}
 
               {/* Category and Partner Name */}
               <div className="grid gap-4 md:grid-cols-2">
@@ -505,7 +505,7 @@ const CreateIdea: React.FC = () => {
                 </div>
               </div>
 
-              
+
 
               {/* Special Notes */}
               <div className="space-y-2">
@@ -514,12 +514,14 @@ const CreateIdea: React.FC = () => {
                   id="specialNotes"
                   placeholder="Any special notes, dependencies, or considerations (optional)"
                   value={formData.specialNotes}
-                  onChange={(e) =>
+                  onChange={(e) => {
+                    console.log("Typed:", e.target.value);
                     setFormData((prev) => ({
                       ...prev,
                       specialNotes: e.target.value,
-                    }))
-                  }
+                    }));
+                  }}
+
                   className="min-h-[100px]"
                 />
               </div>

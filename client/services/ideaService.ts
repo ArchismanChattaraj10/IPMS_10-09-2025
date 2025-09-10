@@ -21,9 +21,8 @@ export async function createIdeaAPI(data: any): Promise<Idea> {
   console.log('Service payload data:', data);
   const payload = {
     title: data.title || '',
-    benefit_description: data.benefitDescription || '',
-    roi: data.roi || '',
-    roi_of_idea: data.roiOfIdea || '',
+    benefit_description: data.roi || '',
+    detailed_description: data.roi_of_idea || '',
     special_notes: data.specialNotes || '',
     freeze_point: data.freezePoint || '',
     interaction_id: data.interaction_id || '',
@@ -36,9 +35,8 @@ export async function createIdeaAPI(data: any): Promise<Idea> {
     current_stage: data.currentStage || 'Idea Creation',
     assigned_to_pmo: data.assignedToPMO || null,
     approach_note: data.approachNote ? JSON.stringify(data.approachNote) : null,
-    team_id: data.teamId || null,
   };
-  console.log('Creating idea with payload:',payload);
+  console.log('Creating idea with payload:', payload);
 
   const response = await fetch('/api/ideas', {
     method: 'POST',
@@ -67,7 +65,7 @@ export async function updateIdeaAPI(interactionId: string, updates: Partial<Idea
     title: updates.title || '',
     benefit_description: updates.benefitDescription || updates.roi || '',
     roi: updates.roi || '',
-    roi_of_idea: updates.roiOfIdea || '',
+    roi_of_idea: updates.roi_of_idea || '',
     special_notes: updates.specialNotes || '',
     freeze_point: updates.freezePoint || '',
     partner_name: updates.partnerName || '',

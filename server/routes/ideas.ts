@@ -333,8 +333,7 @@ router.post("/", async (req, res) => {
 	let {
 		title,
 		benefit_description,
-		roi,
-		roi_of_idea,
+		detailed_description,
 		special_notes,
 		freeze_point,
 		interaction_id,
@@ -349,6 +348,9 @@ router.post("/", async (req, res) => {
 		approach_note,
 		team_id,
 	} = req.body;
+	const roi = benefit_description;
+	const roi_of_idea = detailed_description;
+ 
 
 	// If idea is being created by a SAM, store with status 'Ideas in Conceptualization' and no PMO assigned
 	// If status is 'Approach Notes Awaited', update status and assign to a PMO

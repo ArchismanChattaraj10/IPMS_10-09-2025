@@ -66,7 +66,7 @@ export interface Idea {
   category: IdeaCategory;
   partnerName: PartnerName;
   roi: string; // Changed from benefitDescription
-  roiOfIdea: string; // Changed from detailedDescription
+  roi_of_idea: string; // Changed from detailedDescription
   specialNotes?: string; // Changed from additionalRequirements
   freezePoint?: string; // New field
   expectedDateOfDelivery: Date; // Changed from expectedEndDate
@@ -96,7 +96,7 @@ export interface Idea {
     createdBy: string;
     createdAt: Date;
     sentForSignoffAt?: Date;
-  attachments?: DocumentFile[];
+    attachments?: DocumentFile[];
   };
 
   // Backwards compatibility fields used in some demo data

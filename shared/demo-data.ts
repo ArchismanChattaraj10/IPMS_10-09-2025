@@ -24,7 +24,7 @@ export const demoUsers: User[] = [
     department: "Business Operations",
     avatar: "https://api.dicebear.com/7.x/avataaars/svg?seed=Srilekha",
     isActive: true,
-    teamId: "team-alpha",
+
   },
   {
     id: "user-sam-1",
@@ -35,7 +35,7 @@ export const demoUsers: User[] = [
     department: "Sales - Enterprise",
     avatar: "https://api.dicebear.com/7.x/avataaars/svg?seed=Archisman",
     isActive: true,
-    teamId: "team-alpha",
+   
   },
   {
     id: "user-sam-2",
@@ -66,7 +66,7 @@ export const demoUsers: User[] = [
       department: "Sales - Team Lead",
       avatar: "https://api.dicebear.com/7.x/avataaars/svg?seed=Ram",
       isActive: true,
-      teamId: "team-alpha",
+      
     },
     {
       id: "user-pmo-tl-1",
@@ -77,7 +77,7 @@ export const demoUsers: User[] = [
       department: "Business Operations - Team Lead",
       avatar: "https://api.dicebear.com/7.x/avataaars/svg?seed=Ayushi",
       isActive: true,
-      teamId: "team-beta",
+      
     },
   {
     id: "user-pmo-2",

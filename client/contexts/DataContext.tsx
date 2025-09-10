@@ -110,45 +110,44 @@ export const DataProvider: React.FC<DataProviderProps> = ({ children }) => {
         })(),
         stageHistory: idea.stage_history ? (typeof idea.stage_history === 'string' ? JSON.parse(idea.stage_history) : idea.stage_history) : {},
         // Add more mappings as needed
-        }));
-        const mappedIdeas = fetchedIdeas.map((idea: any) => ({
-          ...idea,
-          id: idea.id || idea.interaction_id,
-          interactionId: idea.interaction_id,
-          title: idea.title,
-          category: idea.category,
-          partnerName: idea.partner_name,
-          roi: idea.roi,
-          roiOfIdea: idea.roi_of_idea || idea.roiOfIdea,
-          benefitDescription: idea.benefit_description,
-          detailedDescription: idea.roi_of_idea || idea.detailed_description,
-          status: idea.status,
-          currentStage: idea.current_stage,
-          createdBy: idea.created_by,
-          assignedToPMO: idea.assigned_to_pmo,
-          approachNote: idea.approach_note,
-          expectedEndDate: idea.expected_end_date,
-          expectedDateOfDelivery: idea.expected_date_of_delivery,
-          teamId: idea.team_id,
-          stageHistory: idea.stage_history ? (typeof idea.stage_history === 'string' ? JSON.parse(idea.stage_history) : idea.stage_history) : {},
-          // Add more mappings as needed
-        }));
-  // Show ideas based on user role
-  let roleIdeas = fetchedIdeas;
-  if (user) {
-    if (user.role === "Business PMO") {
-      // Show ideas assigned to this PMO
-      roleIdeas = fetchedIdeas.filter((idea: any) => idea.assignedToPMO === user.id);
-    } else if (user.role === "Sales Account Manager TL" || user.role === "Business PMO TL") {
-      // Show ideas for TL's team (teamId from user.teamId or user.team_id)
-  const teamId = user.teamId;
-  roleIdeas = fetchedIdeas.filter((idea: any) => idea.teamId === teamId);
-    } else {
-      // Team Member: show ideas created by user
-      roleIdeas = fetchedIdeas.filter((idea: any) => idea.createdBy === user.id);
-    }
-  }
-  setIdeas(roleIdeas);
+      }));
+      const mappedIdeas = fetchedIdeas.map((idea: any) => ({
+        ...idea,
+        id: idea.id || idea.interaction_id,
+        interactionId: idea.interaction_id,
+        title: idea.title,
+        category: idea.category,
+        partnerName: idea.partner_name,
+        roi: idea.roi,
+        roiOfIdea: idea.roi_of_idea || idea.roiOfIdea,
+        benefitDescription: idea.benefit_description,
+        detailedDescription: idea.roi_of_idea || idea.detailed_description,
+        status: idea.status,
+        currentStage: idea.current_stage,
+        createdBy: idea.created_by,
+        assignedToPMO: idea.assigned_to_pmo,
+        approachNote: idea.approach_note,
+        expectedEndDate: idea.expected_end_date,
+        expectedDateOfDelivery: idea.expected_date_of_delivery,
+        stageHistory: idea.stage_history ? (typeof idea.stage_history === 'string' ? JSON.parse(idea.stage_history) : idea.stage_history) : {},
+        // Add more mappings as needed
+      }));
+      // Show ideas based on user role
+      let roleIdeas = fetchedIdeas;
+      // if (user) {
+      //   if (user.role === "Business PMO") {
+      //     // Show ideas assigned to this PMO
+      //     roleIdeas = fetchedIdeas.filter((idea: any) => idea.assignedToPMO === user.id);
+      //   } else if (user.role === "Sales Account Manager TL" || user.role === "Business PMO TL") {
+      //     // Show ideas for TL's team (teamId from user.teamId or user.team_id)
+      //     const teamId = user.teamId;
+      //     roleIdeas = fetchedIdeas.filter((idea: any) => idea.teamId === teamId);
+      //   } else {
+      //     // Team Member: show ideas created by user
+      //     roleIdeas = fetchedIdeas.filter((idea: any) => idea.createdBy === user.id);
+      //   }
+      // }
+      setIdeas(roleIdeas);
       // Optionally, fetch users/activities from backend if available, else keep demo
       setUsers([]); // Placeholder: replace with backend call if available
       setActivities([]); // Placeholder: replace with backend call if available
@@ -183,7 +182,7 @@ export const DataProvider: React.FC<DataProviderProps> = ({ children }) => {
     // (for example: when attachments or stageAttachments are added by another flow).
     // We still keep background auto-refresh disabled; this subscription only reacts to
     // explicit mutations that call dataService.refreshData() or dataService.notify().
-  const unsubscribe = dataService.subscribe(() => {
+    const unsubscribe = dataService.subscribe(() => {
       try {
         const fetchedIdeas = dataService.getIdeas(currentUserRole);
         const fetchedUsers = dataService.getAllUsers();
@@ -211,7 +210,7 @@ export const DataProvider: React.FC<DataProviderProps> = ({ children }) => {
     return () => {
       try {
         unsubscribe();
-      } catch {}
+      } catch { }
     };
   }, [refreshData, currentUserRole]);
 
@@ -253,11 +252,11 @@ export const DataProvider: React.FC<DataProviderProps> = ({ children }) => {
             if (typeof date === 'string') return date.slice(0, 10);
             return date.toISOString().slice(0, 10);
           };
+          console.log('Create idea, ideaData : ', ideaData);
           const payload = {
             title: ideaData.title || "",
-            benefit_description: ideaData.benefitDescription || ideaData.roi || "",
             roi: ideaData.roi || "",
-            roi_of_idea: ideaData.roiOfIdea || "",
+            roi_of_idea: ideaData.roi_of_idea || "",
             special_notes: ideaData.specialNotes || "",
             freeze_point: ideaData.freezePoint || "",
             interaction_id: uniqueInteractionId,
@@ -271,6 +270,7 @@ export const DataProvider: React.FC<DataProviderProps> = ({ children }) => {
             assigned_to_pmo: ideaData.assignedToPMO || null,
             approach_note: ideaData.approachNote ? JSON.stringify(ideaData.approachNote) : null,
           };
+          console.log('Data context, payload : ', payload);
           await createIdeaAPI(payload);
           await refreshData();
           return payload as unknown as Idea;
