@@ -111,7 +111,7 @@ const CreateIdea: React.FC = () => {
     "UAT, SIT & Prod Deployment",
     "Issues & Bugs",
   ];
-
+  
   const validateForm = (isSubmit: boolean = false) => {
     const newErrors: Record<string, string> = {};
 
@@ -305,7 +305,7 @@ const CreateIdea: React.FC = () => {
           <div>
             <h1 className="text-3xl font-bold tracking-tight flex items-center gap-2 bg-gradient-to-r from-indigo-600 to-purple-600 bg-clip-text text-transparent">
               <Lightbulb className="w-8 h-8 text-indigo-600" />
-              Create New Id
+              Create New Requirement
             </h1>
             <p className="text-muted-foreground">
               Submit your innovative concepts for Business PMO review and
@@ -320,7 +320,7 @@ const CreateIdea: React.FC = () => {
         <div className="lg:col-span-2 space-y-4">
           <Card>
             <CardHeader>
-              <CardTitle>Idea Details</CardTitle>
+              <CardTitle>Requirement Details</CardTitle>
               <CardDescription>
                 Provide comprehensive information about your idea for Business
                 PMO review.
@@ -330,7 +330,7 @@ const CreateIdea: React.FC = () => {
               {/* Title */}
               <div className="space-y-2">
                 <Label htmlFor="title">
-                  Idea Title <span className="text-destructive">*</span>
+                  Requirement Title <span className="text-destructive">*</span>
                 </Label>
                 <Input
                   id="title"
@@ -493,6 +493,11 @@ const CreateIdea: React.FC = () => {
                   <Label>CBA Excel Document</Label>
                   <DocumentUpload
                     maxFiles={1}
+                    acceptedFileTypes={[
+                      "application/vnd.ms-excel",
+                      "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+                    ]}
+                    description="Support for Excel files only (.xls, .xlsx)" // <-- only for CBA section
                     onFilesChange={(files: DocumentFile[]) => {
                       setUploadedFiles(files);
                     }}

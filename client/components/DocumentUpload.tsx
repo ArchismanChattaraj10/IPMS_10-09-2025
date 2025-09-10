@@ -22,6 +22,7 @@ interface DocumentUploadProps {
   maxSizePerFile?: number; // in bytes
   acceptedFileTypes?: string[];
   disabled?: boolean;
+  description? : string;
 }
 
 const DocumentUpload: React.FC<DocumentUploadProps> = ({
@@ -43,6 +44,7 @@ const DocumentUpload: React.FC<DocumentUploadProps> = ({
     "text/email", // Email text files
   ],
   disabled = false,
+  description,
 }) => {
   const [files, setFiles] = useState<SharedDocumentFile[]>([]);
   const [isDragOver, setIsDragOver] = useState(false);
@@ -203,12 +205,12 @@ const DocumentUpload: React.FC<DocumentUploadProps> = ({
                   Drop files here or click to browse
                 </p>
                 <p className="text-sm text-muted-foreground">
-                  Support for PDF, DOC, DOCX, TXT, XLS, XLSX, images, and email
-                  attachments
+                  {description
+                    ? description
+                    : "Support for PDF, DOC, DOCX, TXT, XLS, XLSX, images, and email attachments"}
                 </p>
                 <p className="text-xs text-muted-foreground">
-                  Maximum {maxFiles} files, {formatFileSize(maxSizePerFile)} per
-                  file
+                  Maximum {maxFiles} files, {formatFileSize(maxSizePerFile)} per file
                 </p>
               </div>
               <Button variant="outline" disabled={disabled}>
