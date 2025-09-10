@@ -488,6 +488,16 @@ const CreateIdea: React.FC = () => {
                 <p className="text-xs text-muted-foreground">
                   {formData.roi.length}/200 characters recommended (Min 20 characters)
                 </p>
+                {/* CBA Excel Upload Box */}
+                <div className="mt-2">
+                  <Label>CBA Excel Document</Label>
+                  <DocumentUpload
+                    maxFiles={1}
+                    onFilesChange={(files: DocumentFile[]) => {
+                      setUploadedFiles(files);
+                    }}
+                  />
+                </div>
               </div>
 
               
