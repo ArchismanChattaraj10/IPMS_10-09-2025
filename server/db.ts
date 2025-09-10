@@ -9,4 +9,16 @@ const pool = new Pool({
   port: process.env.PGPORT ? parseInt(process.env.PGPORT, 10) : 5432,
 });
 
+// Test connection
+(async () => {
+  try {
+    const res = await pool.query("SELECT NOW()");
+    console.log("✅ Database connected:", res.rows[0].now);
+  } catch (err) {
+    console.error("❌ DB connection error:", err);
+  }
+})();
+
 export default pool;
+
+
