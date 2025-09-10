@@ -469,7 +469,7 @@ const Dashboard: React.FC = () => {
             >
               <Link to="/ideas/create">
                 <Plus className="w-5 h-5" />
-                New Idea
+                New Requirement
               </Link>
             </Button>
           )}

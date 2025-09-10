@@ -427,37 +427,6 @@ const CreateIdea: React.FC = () => {
                 </div>
               </div>
 
-              {/* ROI */}
-              <div className="space-y-2">
-                <Label htmlFor="roi">
-                  ROI <span className="text-destructive">*</span>
-                </Label>
-                <Textarea
-                  id="roi"
-                  placeholder="Describe the return on investment and value this idea will provide to the business or customers"
-                  value={formData.roi}
-                  onChange={(e) =>
-                    setFormData((prev) => ({
-                      ...prev,
-                      roi: e.target.value,
-                    }))
-                  }
-                  className={cn(
-                    "min-h-[100px]",
-                    errors.roi && "border-destructive",
-                  )}
-                />
-                {errors.roi && (
-                  <p className="text-sm text-destructive flex items-center gap-1">
-                    <AlertCircle className="w-3 h-3" />
-                    {errors.roi}
-                  </p>
-                )}
-                <p className="text-xs text-muted-foreground">
-                  {formData.roi.length}/200 characters recommended (Min 20 characters)
-                </p>
-              </div>
-
               {/* Detailed Description */}
               <div className="space-y-2">
                 <Label htmlFor="roiOfIdea">
@@ -489,6 +458,39 @@ const CreateIdea: React.FC = () => {
                   {formData.roiOfIdea.length}/500 characters recommended (Min 50 characters)
                 </p>
               </div>
+
+              {/* ROI */}
+              <div className="space-y-2">
+                <Label htmlFor="roi">
+                  Benefit Description <span className="text-destructive">*</span>
+                </Label>
+                <Textarea
+                  id="roi"
+                  placeholder="Describe the return on investment and value this idea will provide to the business or customers"
+                  value={formData.roi}
+                  onChange={(e) =>
+                    setFormData((prev) => ({
+                      ...prev,
+                      roi: e.target.value,
+                    }))
+                  }
+                  className={cn(
+                    "min-h-[100px]",
+                    errors.roi && "border-destructive",
+                  )}
+                />
+                {errors.roi && (
+                  <p className="text-sm text-destructive flex items-center gap-1">
+                    <AlertCircle className="w-3 h-3" />
+                    {errors.roi}
+                  </p>
+                )}
+                <p className="text-xs text-muted-foreground">
+                  {formData.roi.length}/200 characters recommended (Min 20 characters)
+                </p>
+              </div>
+
+              
 
               {/* Special Notes */}
               <div className="space-y-2">

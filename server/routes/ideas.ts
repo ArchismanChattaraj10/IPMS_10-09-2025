@@ -217,7 +217,7 @@ router.put('/:interaction_id', async (req, res) => {
 				assigned_to_pmo = COALESCE($14, assigned_to_pmo),
 				approach_note = COALESCE($15, approach_note)
 				${workflowCols}
-			WHERE interaction_id = $${16 + workflowVals.length + 1}
+			WHERE interaction_id = $${16 + workflowVals.length + 1}::varchar
 			RETURNING *`,
 			[
 				title,
@@ -303,7 +303,7 @@ router.get("/", async (_req, res) => {
 		if (where.length > 0) {
 			query += " WHERE " + where.join(" AND ");
 		}
-		query += " ORDER BY created_by at DESC";
+		query += " ORDER BY created_by DESC";
 		const result = await pool.query(query, params);
 		res.json(result.rows);
 	} catch (error) {
@@ -311,6 +311,7 @@ router.get("/", async (_req, res) => {
 		res.status(500).json({ error: "Failed to fetch ideas", details: error.message });
 	}
 });
+
 
 // POST /api/ideas - Save idea to Postgres using stored procedure
 router.post("/", async (req, res) => {

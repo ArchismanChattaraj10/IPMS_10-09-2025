@@ -11,7 +11,7 @@ export type CreateIdeaRequest = {
   freezePoint?: string;
   expectedDateOfDelivery: Date;
   expectedEndDate: Date;
-  createdBy: string;
+  created_by: string;
 };
 
 // API helpers
@@ -21,7 +21,7 @@ export async function createIdeaAPI(data: any): Promise<Idea> {
   console.log('Service payload data:', data);
   const payload = {
     title: data.title || '',
-    benefit_description: data.benefitDescription || data.roi || '',
+    benefit_description: data.benefitDescription || '',
     roi: data.roi || '',
     roi_of_idea: data.roiOfIdea || '',
     special_notes: data.specialNotes || '',
